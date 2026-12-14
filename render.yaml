@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: snow-night-100
+    runtime: node
+    plan: free
+    buildCommand: tar -xzf app.tar.gz
+    startCommand: node server.mjs
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: 24.24.0
+      - key: NODE_ENV
+        value: production
